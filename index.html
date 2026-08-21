@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Interaktif: Identitas Polinomial</title>
+  
+  <!-- MathJax CDN untuk Render LaTeX -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  
+  <!-- Font Google (Poppins) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #f7f9fc;
+      --pastel-blue: #e3f2fd;
+      --pastel-blue-dark: #90caf9;
+      --pastel-purple: #f3e5f5;
+      --pastel-purple-dark: #ce93d8;
+      --pastel-green: #e8f5e9;
+      --pastel-green-dark: #a5d6a7;
+      --pastel-yellow: #fffde7;
+      --pastel-orange: #fff3e0;
+      --text-main: #37474f;
+      --text-muted: #607d8b;
+      --card-bg: #ffffff;
+      --accent: #7e57c2;
+      --accent-hover: #5e35b1;
+      --border-radius: 16px;
+      --shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header & Creator Badge */
+    header {
+      background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-purple));
+      border-radius: var(--border-radius);
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .creator-badge {
+      display: inline-block;
+      margin-top: 15px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--pastel-purple-dark);
+    }
+
+    /* Card Styling */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid #f0f0f0;
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--pastel-purple);
+      padding-bottom: 8px;
+    }
+
+    /* Identitas Siswa Form */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--accent);
+      background-color: #fafafa;
+    }
+
+    /* Materi & Box Contoh */
+    .materi-item {
+      background-color: var(--pastel-yellow);
+      border-left: 5px solid #ffd54f;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .materi-item h3 {
+      font-size: 1.1rem;
+      color: #f57f17;
+      margin-bottom: 8px;
+    }
+
+    .example-box {
+      background-color: #ffffff;
+      border: 1px dashed #bdbdbd;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* Soal Styling */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--pastel-blue-dark);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .question-card.complex {
+      border-left-color: var(--pastel-purple-dark);
+    }
+
+    .question-card.match {
+      border-left-color: var(--pastel-green-dark);
+    }
+
+    .question-card.tf {
+      border-left-color: #ffb74d;
+    }
+
+    .question-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid #eee;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.93rem;
+    }
+
+    .option-label:hover {
+      background-color: var(--pastel-blue);
+      border-color: var(--pastel-blue-dark);
+    }
+
+    .option-label input {
+      accent-color: var(--accent);
+    }
+
+    /* Menjodohkan Grid */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    /* Penilaian Diri & Mood */
+    .mood-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .mood-card {
+      border: 2px solid #eee;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #fafafa;
+    }
+
+    .mood-card:hover, .mood-card.selected {
+      border-color: var(--accent);
+      background-color: var(--pastel-purple);
+      transform: translateY(-3px);
+    }
+
+    .mood-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .mood-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Button Utama */
+    .btn-submit {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(126, 87, 194, 0.3);
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    /* Pembahasan & Hasil */
+    #section-pembahasan {
+      display: none;
+    }
+
+    .score-banner {
+      background: linear-gradient(135deg, var(--pastel-green), #c8e6c9);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .score-banner h3 {
+      font-size: 1.5rem;
+      color: #2e7d32;
+    }
+
+    .pembahasan-box {
+      background: #fdfbf7;
+      border: 1px solid #ffe0b2;
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #e65100;
+    }
+
+    /* Responsive adjustment */
+    @media (max-width: 600px) {
+      .match-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .setup-instructions {
+      background: var(--pastel-orange);
+      border: 1px solid #ffe0b2;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <h1>Media Pembelajaran Interaktif Mandiri</h1>
+    <p>Materi: <strong>Identitas Polinomial (Sifat & Kesamaan Polinomial)</strong></p>
+    <div class="creator-badge">
+      ✍️ Disusun Oleh: Zillma Safitakesi, S. Pd. | SMA Negeri 14 Depok
+    </div>
+  </header>
+
+  <form id="learningForm" onsubmit="event.preventDefault(); submitJawaban();">
+
+    <!-- IDENTITAS SISWA -->
+    <div class="card">
+      <h2>👤 Identitas Siswa</h2>
+      <div class="form-group">
+        <label for="studentName">Nama Lengkap Siswa <span style="color:red;">*</span></label>
+        <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda..." required>
+      </div>
+      <div class="form-group">
+        <label for="studentClass">Kelas <span style="color:red;">*</span></label>
+        <input type="text" id="studentClass" placeholder="Contoh: XI-1 / MIPA 2" required>
+      </div>
+    </div>
+
+    <!-- RINGKASAN MATERI & CONTOH SOAL -->
+    <div class="card">
+      <h2>📚 Ringkasan Materi & Contoh Soal</h2>
+
+      <div class="materi-item">
+        <h3>1. Identitas Kuadrat & Selisih Kuadrat</h3>
+        <p>Identitas polinomial adalah persamaan yang bernilai benar untuk semua nilai variabel. Bentuk dasar:</p>
+        <ul>
+          <li>\( (a + b)^2 = a^2 + 2ab + b^2 \)</li>
+          <li>\( (a - b)^2 = a^2 - 2ab + b^2 \)</li>
+          <li>\( a^2 - b^2 = (a - b)(a + b) \) <em>(Selisih Kuadrat)</em></li>
+        </ul>
+        <div class="example-box">
+          <strong>Contoh Soal:</strong> Sederhanakan bentuk \( (3x + 2)^2 - (3x - 2)^2 \).<br>
+          <strong>Pembahasan:</strong> Gunakan selisih kuadrat \( A^2 - B^2 = (A-B)(A+B) \):<br>
+          \( = [(3x+2) - (3x-2)][(3x+2) + (3x-2)] \)<br>
+          \( = (4)(6x) = 24x \).
+        </div>
+      </div>
+
+      <div class="materi-item">
+        <h3>2. Identitas Kubik (Suku Dua & Jumlah/Selisih Kubik)</h3>
+        <p>Bentuk perkalian kubik polinomial yang sering digunakan:</p>
+        <ul>
+          <li>\( (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 \)</li>
+          <li>\( (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3 \)</li>
+          <li>\( a^3 + b^3 = (a + b)(a^2 - ab + b^2) \)</li>
+          <li>\( a^3 - b^3 = (a - b)(a^2 + ab + b^2) \)</li>
+        </ul>
+        <div class="example-box">
+          <strong>Contoh Soal:</strong> Faktorkan bentuk \( x^3 - 8 \).<br>
+          <strong>Pembahasan:</strong> Ingat bahwa \( 8 = 2^3 \). Gunakan selisih kubik \( a^3 - b^3 \):<br>
+          \( x^3 - 2^3 = (x - 2)(x^2 + 2x + 2^2) = (x - 2)(x^2 + 2x + 4) \).
+        </div>
+      </div>
+
+      <div class="materi-item">
+        <h3>3. Kesamaan Polinomial (Identitas Kesamaan)</h3>
+        <p>Dua polinomial \( P(x) \) dan \( Q(x) \) dikatakan identik/ekuivalen (\( P(x) \equiv Q(x) \)) jika dan hanya jika koefisien dari suku-suku yang berderajat sama adalah sama.</p>
+        <div class="example-box">
+          <strong>Contoh Soal:</strong> Cari nilai \( A \) jika \( Ax + 5 \equiv 3x + B \).<br>
+          <strong>Pembahasan:</strong> Samakan koefisien bersesuaian:<br>
+          Koefisien \( x \): \( A = 3 \)<br>
+          Konstanta: \( B = 5 \).
+        </div>
+      </div>
+    </div>
+
+    <!-- LATIHAN SOAL INTERAKTIF (10 SOAL) -->
+    <div class="card">
+      <h2>📝 Latihan Soal Interaktif (10 Soal)</h2>
+
+      <!-- Q1: Pilihan Ganda -->
+      <div class="question-card">
+        <div class="question-title">1. (Pilihan Ganda) Hasil penyederhanaan dari \( (2x + 5)^2 - (2x - 5)^2 \) adalah...</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q1" value="A"> A. \( 20x \)</label>
+          <label class="option-label"><input type="radio" name="q1" value="B"> B. \( 40x \)</label>
+          <label class="option-label"><input type="radio" name="q1" value="C"> C. \( 8x^2 \)</label>
+          <label class="option-label"><input type="radio" name="q1" value="D"> D. \( 8x^2 + 50 \)</label>
+          <label class="option-label"><input type="radio" name="q1" value="E"> E. \( 0 \)</label>
+        </div>
+      </div>
+
+      <!-- Q2: Pilihan Ganda -->
+      <div class="question-card">
+        <div class="question-title">2. (Pilihan Ganda) Bentuk pemfaktoran dari \( x^3 - 27 \) adalah...</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q2" value="A"> A. \( (x - 3)(x^2 + 3x + 9) \)</label>
+          <label class="option-label"><input type="radio" name="q2" value="B"> B. \( (x - 3)(x^2 - 3x + 9) \)</label>
+          <label class="option-label"><input type="radio" name="q2" value="C"> C. \( (x + 3)(x^2 - 3x + 9) \)</label>
+          <label class="option-label"><input type="radio" name="q2" value="D"> D. \( (x - 3)^3 \)</label>
+          <label class="option-label"><input type="radio" name="q2" value="E"> E. \( (x + 3)(x - 3)^2 \)</label>
+        </div>
+      </div>
+
+      <!-- Q3: Pilihan Ganda -->
+      <div class="question-card">
+        <div class="question-title">3. (Pilihan Ganda) Jika kesamaan polinomial \( \frac{5x + 1}{x^2 - 1} \equiv \frac{A}{x - 1} + \frac{B}{x + 1} \) berlaku, maka nilai \( A + B \) adalah...</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q3" value="A"> A. 3</label>
+          <label class="option-label"><input type="radio" name="q3" value="B"> B. 2</label>
+          <label class="option-label"><input type="radio" name="q3" value="C"> C. 5</label>
+          <label class="option-label"><input type="radio" name="q3" value="D"> D. -2</label>
+          <label class="option-label"><input type="radio" name="q3" value="E"> E. 0</label>
+        </div>
+      </div>
+
+      <!-- Q4: Pilihan Ganda Kompleks -->
+      <div class="question-card complex">
+        <div class="question-title">4. (Pilihan Ganda Kompleks) Pilih SEMUA identitas polinomial berikut yang BENAR! (Pilihan boleh lebih dari satu)</div>
+        <div class="options-group">
+          <label class="option-label"><input type="checkbox" name="q4" value="A"> A. \( (a + b)^2 = a^2 + 2ab + b^2 \)</label>
+          <label class="option-label"><input type="checkbox" name="q4" value="B"> B. \( a^2 - b^2 = (a - b)^2 \)</label>
+          <label class="option-label"><input type="checkbox" name="q4" value="C"> C. \( a^3 + b^3 = (a + b)(a^2 - ab + b^2) \)</label>
+          <label class="option-label"><input type="checkbox" name="q4" value="D"> D. \( (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3 \)</label>
+          <label class="option-label"><input type="checkbox" name="q4" value="E"> E. \( a^2 + b^2 = (a + b)^2 + 2ab \)</label>
+        </div>
+      </div>
+
+      <!-- Q5: Pilihan Ganda Kompleks -->
+      <div class="question-card complex">
+        <div class="question-title">5. (Pilihan Ganda Kompleks) Diberikan ekspansi polinomial \( P(x) = (x + 2)^3 \). Manakah pernyataan yang BENAR?</div>
+        <div class="options-group">
+          <label class="option-label"><input type="checkbox" name="q5" value="A"> A. Suku konstantanya adalah 8</label>
+          <label class="option-label"><input type="checkbox" name="q5" value="B"> B. Koefisien dari \( x^2 \) adalah 6</label>
+          <label class="option-label"><input type="checkbox" name="q5" value="C"> C. Koefisien dari \( x \) adalah 12</label>
+          <label class="option-label"><input type="checkbox" name="q5" value="D"> D. Jumlah seluruh koefisiennya adalah 27</label>
+          <label class="option-label"><input type="checkbox" name="q5" value="E"> E. Derajat tertinggi polinomial tersebut adalah 2</label>
+        </div>
+      </div>
+
+      <!-- Q6: Menjodohkan -->
+      <div class="question-card match">
+        <div class="question-title">6. (Menjodohkan) Pasangkan bentuk polinomial di sebelah kiri dengan bentuk pemfaktoran yang sesuai di sebelah kanan:</div>
+        
+        <div class="match-grid">
+          <div><strong>1) \( x^2 - 16 \)</strong></div>
+          <div>
+            <select id="q6_1" required>
+              <option value="">-- Pilih Pasangan --</option>
+              <option value="A">\( (x-4)(x+4) \)</option>
+              <option value="B">\( (x+3)^2 \)</option>
+              <option value="C">\( (x+2)(x^2-2x+4) \)</option>
+            </select>
+          </div>
+
+          <div><strong>2) \( x^3 + 8 \)</strong></div>
+          <div>
+            <select id="q6_2" required>
+              <option value="">-- Pilih Pasangan --</option>
+              <option value="A">\( (x-4)(x+4) \)</option>
+              <option value="B">\( (x+3)^2 \)</option>
+              <option value="C">\( (x+2)(x^2-2x+4) \)</option>
+            </select>
+          </div>
+
+          <div><strong>3) \( x^2 + 6x + 9 \)</strong></div>
+          <div>
+            <select id="q6_3" required>
+              <option value="">-- Pilih Pasangan --</option>
+              <option value="A">\( (x-4)(x+4) \)</option>
+              <option value="B">\( (x+3)^2 \)</option>
+              <option value="C">\( (x+2)(x^2-2x+4) \)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7: Menjodohkan -->
+      <div class="question-card match">
+        <div class="question-title">7. (Menjodohkan) Pasangkan kesamaan polinomial berikut dengan nilai koefisiennya:</div>
+        
+        <div class="match-grid">
+          <div><strong>1) Jika \( A(x+2) + B(x-1) \equiv 3x + 3 \), nilai \( A \)</strong></div>
+          <div>
+            <select id="q7_1" required>
+              <option value="">-- Pilih Nilai --</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="25">25</option>
+            </select>
+          </div>
+
+          <div><strong>2) Nilai \( B \) dari kesamaan di atas</strong></div>
+          <div>
+            <select id="q7_2" required>
+              <option value="">-- Pilih Nilai --</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="25">25</option>
+            </select>
+          </div>
+
+          <div><strong>3) Jika \( x^2 - A \equiv (x-5)(x+5) \), nilai \( A \)</strong></div>
+          <div>
+            <select id="q7_3" required>
+              <option value="">-- Pilih Nilai --</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="25">25</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8: Benar / Salah -->
+      <div class="question-card tf">
+        <div class="question-title">8. (Benar/Salah) Pernyataan: Identitas \( a^2 + b^2 = (a + b)^2 - 2ab \) berlaku untuk setiap bilangan real \( a \) dan \( b \).</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q8" value="Benar"> BENAR</label>
+          <label class="option-label"><input type="radio" name="q8" value="Salah"> SALAH</label>
+        </div>
+      </div>
+
+      <!-- Q9: Benar / Salah -->
+      <div class="question-card tf">
+        <div class="question-title">9. (Benar/Salah) Pernyataan: Bentuk \( x^3 - y^3 \) ekuivalen dengan \( (x - y)(x^2 - xy + y^2) \).</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q9" value="Benar"> BENAR</label>
+          <label class="option-label"><input type="radio" name="q9" value="Salah"> SALAH</label>
+        </div>
+      </div>
+
+      <!-- Q10: Benar / Salah -->
+      <div class="question-card tf">
+        <div class="question-title">10. (Benar/Salah) Pernyataan: Jika dua polinomial ekuivalen \( P(x) \equiv Q(x) \), maka koefisien suku-suku berderajat sama di kedua ruas harus bernilai sama.</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q10" value="Benar"> BENAR</label>
+          <label class="option-label"><input type="radio" name="q10" value="Salah"> SALAH</label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PENILAIAN DIRI & MOOD CHECK-IN -->
+    <div class="card">
+      <h2>💡 Penilaian Diri & Mood Check-in</h2>
+
+      <div class="form-group">
+        <label>1. Apakah aku merasa lebih baik dibandingkan kemampuanku sebelumnya?</label>
+        <select id="selfRef1" required>
+          <option value="">-- Pilih Jawaban --</option>
+          <option value="Ya, sangat berkembang">Ya, sangat berkembang</option>
+          <option value="Cukup berkembang">Cukup berkembang</option>
+          <option value="Masih perlu banyak belajar">Masih perlu banyak belajar</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>2. Apakah aku berani bertanya kepada guru atau teman jika ada bagian yang belum dimengerti?</label>
+        <select id="selfRef2" required>
+          <option value="">-- Pilih Jawaban --</option>
+          <option value="Ya, pasti berani">Ya, pasti berani</option>
+          <option value="Ragu-ragu tapi dicoba">Ragu-ragu tapi dicoba</option>
+          <option value="Masih malu/takut">Masih malu/takut</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label>3. <strong>Math Mood Check-in</strong> (Pilih perasaanmu saat ini):</label>
+        <input type="hidden" id="selectedMood" required>
+        <div class="mood-container">
+          <div class="mood-card" onclick="selectMood(this, 'Super Duper Excited')">
+            <span class="mood-emoji">🚀</span>
+            <div class="mood-title">Super Duper Excited</div>
+          </div>
+          <div class="mood-card" onclick="selectMood(this, 'Confident & Calm')">
+            <span class="mood-emoji">😎</span>
+            <div class="mood-title">Confident & Calm</div>
+          </div>
+          <div class="mood-card" onclick="selectMood(this, 'Confused & Stuck')">
+            <span class="mood-emoji">🤔</span>
+            <div class="mood-title">Confused & Stuck</div>
+          </div>
+          <div class="mood-card" onclick="selectMood(this, 'Frustrated Grrrr')">
+            <span class="mood-emoji">😤</span>
+            <div class="mood-title">Frustrated Grrrr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOMBOL SUBMIT -->
+    <button type="submit" class="btn-submit">🚀 Kirim Jawaban & Lihat Hasil</button>
+
+  </form>
+
+  <!-- SEKSI PEMBAHASAN & HASIL (HANYA MUNCUL SETELAH SUBMIT) -->
+  <div id="section-pembahasan" class="card" style="margin-top: 25px;">
+    <div class="score-banner">
+      <h3 id="displayScore">Nilai Anda: 0 / 100</h3>
+      <p id="displayStudentInfo"></p>
+    </div>
+
+    <h2>🔓 Pembahasan Lengkap Soal</h2>
+
+    <div class="pembahasan-box">
+      <strong>Soal 1:</strong> Jawaban Benar: <strong>B (40x)</strong><br>
+      <em>Pembahasan:</em> Gunakan rumus selisih kuadrat \( A^2 - B^2 = (A-B)(A+B) \).<br>
+      \( [(2x+5)-(2x-5)][(2x+5)+(2x-5)] = (10)(4x) = 40x \).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 2:</strong> Jawaban Benar: <strong>A (\((x-3)(x^2+3x+9)\))</strong><br>
+      <em>Pembahasan:</em> Gunakan rumus selisih kubik \( a^3 - b^3 = (a-b)(a^2+ab+b^2) \) dengan \( a=x \) dan \( b=3 \).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 3:</strong> Jawaban Benar: <strong>C (5)</strong><br>
+      <em>Pembahasan:</em> Samakan penyebut:<br>
+      \( 5x + 1 \equiv A(x+1) + B(x-1) = (A+B)x + (A-B) \).<br>
+      Maka koefisien \( x \) adalah \( A + B = 5 \).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 4:</strong> Jawaban Benar: <strong>A, C, D</strong><br>
+      <em>Pembahasan:</em> Opsi B salah karena \( a^2 - b^2 = (a-b)(a+b) \). Opsi E salah karena seharusnya \( (a+b)^2 - 2ab \).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 5:</strong> Jawaban Benar: <strong>A, B, C, D</strong><br>
+      <em>Pembahasan:</em> Ekspansi \( (x+2)^3 = x^3 + 6x^2 + 12x + 8 \). Suku konstan = 8, koef. \( x^2 \) = 6, koef. \( x \) = 12, jumlah koef. = \( 1+6+12+8 = 27 \).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 6:</strong> Pasangan Benar: <strong>1-A, 2-C, 3-B</strong><br>
+      <em>Pembahasan:</em> \( x^2-16 = (x-4)(x+4) \), \( x^3+8 = (x+2)(x^2-2x+4) \), dan \( x^2+6x+9 = (x+3)^2 \).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 7:</strong> Pasangan Benar: <strong>1-2, 2-1, 3-25</strong><br>
+      <em>Pembahasan:</em><br>
+      - Untuk (1) & (2): Substitusi \( x = 1 \implies 3A = 6 \implies A = 2 \). Lalu \( B = 1 \).<br>
+      - Untuk (3): \( (x-5)(x+5) = x^2 - 25 \implies A = 25 \).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 8:</strong> Jawaban Benar: <strong>BENAR</strong><br>
+      <em>Pembahasan:</em> Karena \( (a+b)^2 - 2ab = a^2 + 2ab + b^2 - 2ab = a^2 + b^2 \).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 9:</strong> Jawaban Benar: <strong>SALAH</strong><br>
+      <em>Pembahasan:</em> Seharusnya \( x^3 - y^3 = (x - y)(x^2 + xy + y^2) \) (suku tengahnya positif \( +xy \)).
+    </div>
+
+    <div class="pembahasan-box">
+      <strong>Soal 10:</strong> Jawaban Benar: <strong>BENAR</strong><br>
+      <em>Pembahasan:</em> Ini merupakan definisi utama dari kesamaan polinomial.
+    </div>
+
+    <div class="setup-instructions">
+      📥 <strong>Laporan Hasil Tugas Guru (Spreadsheet Integration):</strong><br>
+      Laporan hasil ini terhubung dengan target email guru: <code>zillma.safitakesi23@guru.sma.belajar.id</code>.<br>
+      <em>Catatan untuk Guru:</em> Untuk menerima data otomatis ke Google Sheets, pasang Web App URL dari Google Apps Script ke variabel <code>SCRIPT_URL</code> pada koding JavaScript di bawah ini.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // URL Web App Google Apps Script milik Ibu Zillma (dapat diisi setelah deploy Apps Script)
+  const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+  function selectMood(element, moodValue) {
+    document.querySelectorAll('.mood-card').forEach(card => card.classList.remove('selected'));
+    element.classList.add('selected');
+    document.getElementById('selectedMood').value = moodValue;
+  }
+
+  function submitJawaban() {
+    const name = document.getElementById('studentName').value.trim();
+    const studentClass = document.getElementById('studentClass').value.trim();
+    const mood = document.getElementById('selectedMood').value;
+    const ref1 = document.getElementById('selfRef1').value;
+    const ref2 = document.getElementById('selfRef2').value;
+
+    if (!name || !studentClass) {
+      alert("Mohon isi Nama dan Kelas terlebih dahulu!");
+      return;
+    }
+
+    if (!mood) {
+      alert("Mohon pilih Math Mood Check-in kamu!");
+      return;
+    }
+
+    // Hitung Nilai
+    let score = 0;
+
+    // Q1
+    const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+    if (q1 === 'B') score += 10;
+
+    // Q2
+    const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+    if (q2 === 'A') score += 10;
+
+    // Q3
+    const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+    if (q3 === 'C') score += 10;
+
+    // Q4 (Complex) -> A, C, D
+    const q4Selected = Array.from(document.querySelectorAll('input[name="q4"]:checked')).map(el => el.value);
+    if (q4Selected.includes('A') && q4Selected.includes('C') && q4Selected.includes('D') && !q4Selected.includes('B') && !q4Selected.includes('E')) {
+      score += 10;
+    }
+
+    // Q5 (Complex) -> A, B, C, D
+    const q5Selected = Array.from(document.querySelectorAll('input[name="q5"]:checked')).map(el => el.value);
+    if (q5Selected.includes('A') && q5Selected.includes('B') && q5Selected.includes('C') && q5Selected.includes('D') && !q5Selected.includes('E')) {
+      score += 10;
+    }
+
+    // Q6 (Match)
+    const q6_1 = document.getElementById('q6_1').value;
+    const q6_2 = document.getElementById('q6_2').value;
+    const q6_3 = document.getElementById('q6_3').value;
+    if (q6_1 === 'A' && q6_2 === 'C' && q6_3 === 'B') score += 10;
+
+    // Q7 (Match)
+    const q7_1 = document.getElementById('q7_1').value;
+    const q7_2 = document.getElementById('q7_2').value;
+    const q7_3 = document.getElementById('q7_3').value;
+    if (q7_1 === '2' && q7_2 === '1' && q7_3 === '25') score += 10;
+
+    // Q8
+    const q8 = document.querySelector('input[name="q8"]:checked')?.value;
+    if (q8 === 'Benar') score += 10;
+
+    // Q9
+    const q9 = document.querySelector('input[name="q9"]:checked')?.value;
+    if (q9 === 'Salah') score += 10;
+
+    // Q10
+    const q10 = document.querySelector('input[name="q10"]:checked')?.value;
+    if (q10 === 'Benar') score += 10;
+
+    // Tampilkan Pembahasan dan Hasil
+    const sectionPembahasan = document.getElementById('section-pembahasan');
+    sectionPembahasan.style.display = 'block';
+    document.getElementById('displayScore').innerText = `Nilai Anda: ${score} / 100`;
+    document.getElementById('displayStudentInfo').innerText = `Siswa: ${name} (${studentClass}) | Mood: ${mood}`;
+
+    // Scroll ke bagian pembahasan
+    sectionPembahasan.scrollIntoView({ behavior: 'smooth' });
+
+    // Kirim data ke Google Spreadsheet jika SCRIPT_URL sudah dikonfigurasi
+    if (SCRIPT_URL && SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
+      const payload = {
+        timestamp: new Date().toLocaleString('id-ID'),
+        nama: name,
+        kelas: studentClass,
+        nilai: score,
+        mood: mood,
+        refleksi1: ref1,
+        refleksi2: ref2
+      };
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        console.log("Data berhasil dikirim ke Spreadsheet Guru!");
+      }).catch(err => console.error("Error mengirim data:", err));
+    }
+  }
+</script>
+
+</body>
+</html>
